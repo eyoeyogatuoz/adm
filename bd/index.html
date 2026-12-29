@@ -1,1063 +1,1233 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>IVEST 2D AMAN</title> 
-  <meta name="description" content="DAILY RESULT TRACKER · CLEAN EDITION">
-
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://adm-x12.pages.dev/">
-  <link rel="icon" href="https://raw.githubusercontent.com/eyoeyogatuoz/img/refs/heads/main/afbflo.png">
-
-  <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="IVEST 2D AMAN">
-  <meta property="og:title" content="IVEST 2D AMAN">
-  <meta property="og:description" content="DAILY RESULT TRACKER · CLEAN EDITION">
-  <meta property="og:url" content="https://adm-x12.pages.dev/m">
-  <meta property="og:image" content="https://adm-x12.pages.dev/">
-
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary_large_image">
-        <link href="https://fonts.cdnfonts.com/css/rubik-2" rel="stylesheet" />
-        <link href="https://fonts.cdnfonts.com/css/lexend?styles=170624" rel="stylesheet" />
-        <style>
-            * {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0;
-            }
-
-            :root {
-                --bg: #0b0b0d;
-                --panel: #151518;
-                --panel2: #1e1e22;
-                --border: #303035;
-                --red: #ed303b;
-                --muted: #888;
-                --white: #fff;
-            }
-
-            html, body {
-    margin: 0;
-    min-height: 100%;
-}
-
-body {
-    color: var(--white);
-    font-family: 'Rubik', sans-serif !important;
-    padding: 25px;
- 
-    background-image: url('https://raw.githubusercontent.com/eyoeyogatuoz/img/refs/heads/main/afbflo.png') !important;
-    background-position: center 40%;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-
-    position: relative;
-    min-height: 100vh;
-}
- 
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-
-    background: rgba(0, 0, 0, 0.534);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-
-    z-index: -1;
-}
-
-            .container {
-                max-width: 1250px;
-                margin: auto;
-            }
-
-            .header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 25px;
-                gap: 15px;
-            }
-
-            .logo {
-                font-size: 32px !important;
-                font-weight: 700 !important;
-                letter-spacing: 2px !important;
-                font-family: 'Lexend', sans-serif !important;
-            }
-
-            .logo span {
-                color: var(--red);
-            }
-
-            .subtitle {
-                color: var(--muted);
-                font-size: 11px;
-                margin-top: 6px;
-                letter-spacing: 1px;
-            }
-
-            .status {
-                background: #281417;
-                color: #ff646c;
-                padding: 10px 14px;
-                font-size: 11px;
-                border-radius: 5px;
-            }
-
-            .stats {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 15px;
-                margin-bottom: 20px;
-            }
-
-            .stat {
-                background: var(--panel);
-                border: 1px solid var(--border);
-                border-radius: 8px;
-                padding: 17px;
-            }
-
-            .stat small {
-                color: var(--muted);
-                font-size: 10px;
-            }
-
-            .stat h2 {
-                margin-top: 10px;
-                font-size: 26px;
-            }
-
-            .stat h2 span {
-                color: var(--red);
-            }
-
-            .main {
-                display: grid;
-                grid-template-columns: 1.65fr 1fr;
-                gap: 18px;
-                align-items: start;
-            }
-
-            .calendar-panel,
-            .editor-panel {
-                background: var(--panel);
-                border: 1px solid var(--border);
-                border-radius: 10px;
-                padding: 20px;
-            }
-
-            .top {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                margin-bottom: 20px;
-                gap: 10px;
-            }
-
-            .top h2 {
-                font-size: 19px;
-                text-transform: uppercase;
-            }
-
-            .nav {
-                display: flex;
-                gap: 7px;
-            }
-
-            button {
-                cursor: pointer;
-                font-family: inherit;
-            }
-
-            .nav button {
-                width: 35px;
-                height: 35px;
-                background: var(--panel2);
-                border: 1px solid var(--border);
-                color: white;
-                border-radius: 5px;
-                font-size: 18px;
-            }
-
-            .nav button:hover {
-                background: var(--red);
-            }
-
-            .today-btn {
-                background: #2c1719;
-                border: 1px solid #5b292e;
-                color: #ff777e;
-                padding: 9px 12px;
-                border-radius: 5px;
-                font-size: 11px;
-            }
-
-            .calendar {
-                display: grid;
-                grid-template-columns: repeat(7, minmax(0, 1fr));
-                gap: 6px;
-            }
-
-            .day {
-                text-align: center;
-                color: var(--muted);
-                font-size: 10px;
-                padding: 10px 0;
-                font-weight: bold;
-            }
-
-            .date {
-                min-height: 100px;
-                background: #1d1d21;
-                border: 1px solid #2d2d32;
-                border-radius: 6px;
-                padding: 8px;
-                cursor: pointer;
-                transition: 0.2s;
-                min-width: 0;
-            }
-
-            .date:hover {
-                border-color: var(--red);
-                background: #292023;
-            }
-
-            .date.selected {
-                border: 2px solid var(--red);
-                background: #321a1e;
-            }
-
-            .date.today {
-                box-shadow: inset 0 0 0 1px #ed303b;
-            }
-
-            .date.empty {
-                background: transparent;
-                border: none;
-                cursor: default;
-            }
-
-            .date-number {
-                font-size: 12px;
-                font-weight: bold;
-                margin-bottom: 8px;
-            }
-
-            .today-label {
-                color: #ff666e;
-                font-size: 8px;
-                display: block;
-                margin-top: 3px;
-            }
-
-            .event-chip {
-                padding: 5px;
-                margin-top: 4px;
-                font-size: 9px;
-                border-radius: 3px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-
-            .mma {
-                background: #421d24;
-                color: #ff7b86;
-            }
-            .boxing {
-                background: #242e45;
-                color: #90b9ff;
-            }
-            .other {
-                background: #3a3020;
-                color: #f3ce83;
-            }
-
-            .more {
-                color: #aaa;
-                font-size: 9px;
-                margin-top: 4px;
-            }
-
-            .legend {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 15px;
-                margin-top: 18px;
-            }
-
-            .legend span {
-                color: #aaa;
-                font-size: 10px;
-                display: flex;
-                align-items: center;
-                gap: 5px;
-            }
-
-            .dot {
-                width: 7px;
-                height: 7px;
-                border-radius: 50%;
-                display: inline-block;
-            }
-
-            .editor-panel {
-                position: sticky;
-                top: 20px;
-            }
-
-            .editor-title {
-                font-size: 17px;
-                margin-bottom: 5px;
-            }
-
-            .editor-sub {
-                color: var(--muted);
-                font-size: 11px;
-                margin-bottom: 20px;
-            }
-
-            .field {
-                margin-bottom: 14px;
-            }
-
-            .field label {
-                display: block;
-                font-size: 10px;
-                color: #aaa;
-                margin-bottom: 8px;
-                font-weight: bold;
-            }
-
-            .field input,
-            .field textarea,
-            .field select {
-                width: 100%;
-                background: #222226;
-                border: 1px solid #38383d;
-                border-radius: 5px;
-                padding: 12px;
-                color: white;
-                outline: none;
-                font-size: 12px;
-            }
-
-            .field input:focus,
-            .field textarea:focus,
-            .field select:focus {
-                border-color: var(--red);
-            }
-
-            .field textarea {
-                resize: vertical;
-                min-height: 75px;
-            }
-
-            .actions {
-                display: flex;
-                gap: 8px;
-                flex-wrap: wrap;
-            }
-
-            .btn {
-                padding: 11px 15px;
-                border-radius: 5px;
-                border: none;
-                font-size: 11px;
-                font-weight: bold;
-            }
-
-            .save {
-                background: var(--red);
-                color: white;
-            }
-
-            .cancel {
-                background: #333;
-                color: white;
-            }
-
-            .clear {
-                background: #482025;
-                color: #ff777e;
-            }
-
-            .event-list {
-                border-top: 1px solid var(--border);
-                margin-top: 20px;
-                padding-top: 15px;
-            }
-
-            .event-list h4 {
-                font-size: 11px;
-                color: #aaa;
-                margin-bottom: 12px;
-            }
-
-            .event-item {
-                background: #222226;
-                border: 1px solid #333;
-                padding: 12px;
-                border-radius: 5px;
-                margin-bottom: 8px;
-            }
-
-            .event-head {
-                display: flex;
-                justify-content: space-between;
-                gap: 10px;
-            }
-
-            .event-head strong {
-                font-size: 12px;
-            }
-
-            .category {
-                font-size: 9px;
-                color: #ff777e;
-            }
-
-            .event-meta {
-                font-size: 10px;
-                color: #888;
-                margin-top: 7px;
-                line-height: 1.6;
-            }
-
-            .event-actions {
-                display: flex;
-                gap: 12px;
-                margin-top: 10px;
-            }
-
-            .event-actions button {
-                background: none;
-                border: none;
-                color: #aaa;
-                font-size: 10px;
-            }
-
-            .event-actions button:hover {
-                color: var(--red);
-            }
-
-            .empty-message {
-                color: #777;
-                font-size: 11px;
-                line-height: 1.7;
-            }
-
-            .search {
-                margin-bottom: 17px;
-            }
-
-            .search input {
-                width: 100%;
-                background: #222226;
-                border: 1px solid #38383d;
-                border-radius: 5px;
-                padding: 11px;
-                color: white;
-                outline: none;
-            }
-
-            .search input:focus {
-                border-color: var(--red);
-            }
-
-            .footer {
-                text-align: center;
-                margin-top: 25px;
-                color: #666;
-                font-size: 10px;
-            }
-
-            @media (max-width: 850px) {
-                .main {
-                    grid-template-columns: 1fr;
-                }
-                .editor-panel {
-                    position: static;
-                }
-            }
-
-            @media (max-width: 500px) {
-                body {
-                    padding: 12px 7px;
-                }
-                .logo {
-                    font-size: 20px;
-                }
-                .stats {
-                    gap: 6px;
-                }
-                .stat {
-                    padding: 11px 8px;
-                }
-                .stat h2 {
-                    font-size: 20px;
-                }
-                .stat small {
-                    font-size: 8px;
-                }
-                .calendar-panel,
-                .editor-panel {
-                    padding: 10px;
-                }
-                .calendar {
-                    gap: 3px;
-                }
-                .date {
-                    min-height: 70px;
-                    padding: 5px 3px;
-                }
-                .date-number {
-                    font-size: 10px;
-                }
-                .event-chip {
-                    font-size: 7px;
-                    padding: 3px;
-                }
-                .day {
-                    font-size: 8px;
-                }
-                .top h2 {
-                    font-size: 15px;
-                }
-            }
-
-            /* HASIL BBFS DI KALENDER */
-            .event-chip.win {
-                background: rgba(34, 197, 94, 0.2) !important;
-                color: #4ade80 !important;
-                border-left: 2px solid #22c55e;
-            }
-
-            .event-chip.lose {
-                background: rgba(239, 68, 68, 0.2) !important;
-                color: #f87171 !important;
-                border-left: 2px solid #ef4444;
-            }
-
-            .result-badge {
-                display: inline-block;
-                padding: 5px 8px;
-                border-radius: 4px;
-                font-size: 10px;
-                font-weight: 800;
-            }
-
-            .result-badge.win {
-                color: #4ade80;
-                background: rgba(34, 197, 94, 0.16);
-            }
-
-            .result-badge.lose {
-                color: #f87171;
-                background: rgba(239, 68, 68, 0.16);
-            }
-
-            /* ===== ALT STYLE V4: CLEAN LIGHT DASHBOARD ===== */
-            :root {
-                --bg: #f3f5fb;
-                --panel: #ffffff;
-                --panel2: #f1f3f9;
-                --border: #e3e7f0;
-                --red: #635bdb;
-                --muted: #778099;
-                --white: #20263a;
-            }
-
-            body {
-                background: radial-gradient(circle at 8% 0%, rgba(99, 91, 219, 0.1), transparent 28rem), #f3f5fb;
-                color: #20263a;
-                font-family:
-                    Inter,
-                    ui-sans-serif,
-                    system-ui,
-                    -apple-system,
-                    'Segoe UI',
-                    sans-serif;
-                padding: 30px 22px;
-            }
-
-            .container {
-                max-width: 1320px;
-            }
-
-            .header {
-                background: #fff;
-                border: 1px solid #e5e8f1;
-                border-radius: 18px;
-                padding: 20px 24px;
-                box-shadow: 0 8px 30px rgba(35, 45, 80, 0.045);
-                margin-bottom: 20px;
-            }
-
-            .logo {
-                color: #20263a;
-                font-size: 24px;
-                letter-spacing: -0.8px;
-            }
-            .logo span {
-                color: #635bdb;
-            }
-            .subtitle {
-                color: #8991a6;
-                letter-spacing: 1.6px;
-                font-size: 10px;
-                font-weight: 700;
-            }
-            .status {
-                background: #eaf8f0;
-                color: #20945a;
-                border: 1px solid #d5f0e0;
-                border-radius: 999px;
-                padding: 9px 14px;
-                font-weight: 800;
-            }
-
-            .stats {
-                gap: 14px;
-                margin-bottom: 18px;
-            }
-            .stat {
-                position: relative;
-                overflow: hidden;
-                background: #fff;
-                border: 1px solid #e5e8f1;
-                border-radius: 16px;
-                padding: 19px 20px;
-                box-shadow: 0 7px 24px rgba(35, 45, 80, 0.035);
-            }
-            .stat::after {
-                content: '';
-                position: absolute;
-                width: 5px;
-                inset: 0 auto 0 0;
-                background: #635bdb;
-            }
-            .stat:nth-child(1)::after {
-                background: #20a66a;
-            }
-            .stat:nth-child(2)::after {
-                background: #e05262;
-            }
-            .stat:nth-child(3)::after {
-                background: #635bdb;
-            }
-            .stat small {
-                color: #818aa1;
-                font-size: 10px;
-                font-weight: 800;
-                letter-spacing: 0.8px;
-            }
-            .stat h2 {
-                color: #20263a;
-                font-size: 30px;
-                margin-top: 8px;
-                letter-spacing: -1px;
-            }
-
-            .main {
-                gap: 18px;
-            }
-            .calendar-panel,
-            .editor-panel {
-                background: #fff;
-                border: 1px solid #e5e8f1;
-                border-radius: 18px;
-                padding: 22px;
-                box-shadow: 0 8px 30px rgba(35, 45, 80, 0.045);
-            }
-            .top {
-                padding-bottom: 15px;
-                border-bottom: 1px solid #edf0f5;
-                margin-bottom: 14px;
-            }
-            .top h2 {
-                color: #252b40;
-                font-size: 18px;
-                letter-spacing: -0.3px;
-            }
-            .nav button {
-                background: #f3f4fa;
-                border: 1px solid #e5e8f1;
-                color: #525b75;
-                border-radius: 10px;
-                font-weight: 700;
-            }
-            .nav button:hover {
-                background: #635bdb;
-                color: #fff;
-                border-color: #635bdb;
-            }
-            .today-btn {
-                background: #efefff;
-                border: 1px solid #dedcff;
-                color: #5b54c7;
-                border-radius: 9px;
-                font-weight: 800;
-            }
-
-            .calendar {
-                gap: 7px;
-            }
-            .day {
-                color: #8991a6;
-                font-size: 10px;
-                letter-spacing: 0.5px;
-                padding: 11px 0;
-            }
-            .date {
-                min-height: 105px;
-                background: #fafbfe;
-                border: 1px solid #edf0f5;
-                border-radius: 11px;
-                padding: 9px;
-                transition:
-                    border-color 0.18s,
-                    background 0.18s,
-                    transform 0.18s;
-            }
-            .date:hover {
-                background: #f5f4ff;
-                border-color: #aaa5ef;
-                transform: translateY(-1px);
-            }
-            .date.selected {
-                background: #f0efff;
-                border: 2px solid #756de4;
-            }
-            .date.today {
-                box-shadow: inset 0 0 0 1px #756de4;
-            }
-            .date-number {
-                color: #313951;
-                font-size: 12px;
-                margin-bottom: 9px;
-            }
-            .today-label {
-                color: #635bdb;
-                font-weight: 800;
-                letter-spacing: 0.4px;
-            }
-
-            .event-chip {
-                border-radius: 5px;
-                padding: 5px 6px;
-                font-size: 9px;
-                font-weight: 800;
-            }
-            .event-chip.win {
-                background: #e5f7ed !important;
-                color: #168451 !important;
-                border-left: 3px solid #22a568;
-            }
-            .event-chip.lose {
-                background: #ffeaed !important;
-                color: #c83e50 !important;
-                border-left: 3px solid #e05262;
-            }
-            .more {
-                color: #8790a6;
-            }
-
-            .legend {
-                gap: 17px;
-                margin-top: 17px;
-            }
-            .legend span {
-                color: #737d95;
-                font-size: 10px;
-                font-weight: 700;
-            }
-            .dot {
-                width: 8px;
-                height: 8px;
-            }
-
-            .editor-panel {
-                top: 20px;
-            }
-            .editor-title {
-                color: #252b40;
-                font-size: 18px;
-                letter-spacing: -0.3px;
-            }
-            .editor-sub {
-                color: #8991a6;
-                line-height: 1.6;
-            }
-            .field label {
-                color: #68728c;
-                font-size: 10px;
-                letter-spacing: 0.55px;
-            }
-            .field input,
-            .field textarea,
-            .field select,
-            .search input {
-                background: #fafbfe;
-                border: 1px solid #e1e5ef;
-                border-radius: 9px;
-                color: #252b40;
-                padding: 12px 13px;
-                font-size: 12px;
-            }
-            .field input::placeholder,
-            .field textarea::placeholder,
-            .search input::placeholder {
-                color: #a3aabd;
-            }
-            .field input:focus,
-            .field textarea:focus,
-            .field select:focus,
-            .search input:focus {
-                border-color: #827bea;
-                box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.1);
-            }
-            .btn {
-                border-radius: 9px;
-                padding: 12px 16px;
-                font-size: 10px;
-                letter-spacing: 0.3px;
-            }
-            .save {
-                background: #635bdb;
-                color: #fff;
-                box-shadow: 0 5px 12px rgba(99, 91, 219, 0.2);
-            }
-            .save:hover {
-                background: #5149c7;
-            }
-            .cancel {
-                background: #eef0f6;
-                color: #66708a;
-            }
-            .clear {
-                background: #ffeaed;
-                color: #c83e50;
-            }
-
-            .event-list {
-                border-top: 1px solid #edf0f5;
-            }
-            .event-list h4 {
-                color: #737d95;
-                letter-spacing: 0.5px;
-            }
-            .event-item {
-                background: #fafbfe;
-                border: 1px solid #e9edf5;
-                border-radius: 10px;
-                padding: 13px;
-            }
-            .event-meta {
-                color: #8991a6;
-                font-size: 11px;
-            }
-            .result-badge.win {
-                color: #168451;
-                background: #e5f7ed;
-            }
-            .result-badge.lose {
-                color: #c83e50;
-                background: #ffeaed;
-            }
-            .event-actions button {
-                color: #7a849b;
-                font-weight: 800;
-            }
-            .event-actions button:hover {
-                color: #635bdb;
-            }
-            .empty-message {
-                color: #929aaf;
-            }
-            .footer {
-                color: #9aa2b5;
-            }
-
-            @media (max-width: 500px) {
-                body {
-                    padding: 12px 8px;
-                }
-                .header {
-                    padding: 15px;
-                    border-radius: 13px;
-                }
-                .stats {
-                    gap: 7px;
-                }
-                .stat {
-                    padding: 13px 9px;
-                    border-radius: 12px;
-                }
-                .stat h2 {
-                    font-size: 22px;
-                }
-                .calendar-panel,
-                .editor-panel {
-                    padding: 12px 9px;
-                    border-radius: 13px;
-                }
-                .date {
-                    min-height: 74px;
-                    padding: 6px 4px;
-                }
-                .event-chip {
-                    font-size: 7px;
-                    padding: 3px;
-                }
-            }
-
-            /* ADMIN TEXT EDITOR */
-            .header-admin-controls { display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
-            .admin-btn { border:0; border-radius:9px; padding:10px 13px; background:#635bdb; color:#fff; font-size:10px; font-weight:800; cursor:pointer; }
-            .admin-btn:hover { filter:brightness(.94); }
-            .admin-edit-btn { background:#eaf8f0; color:#168451; border:1px solid #ccebd9; }
-            .admin-save-btn { background:#168451; }
-            .admin-logout-btn { background:#eef0f6; color:#68728c; }
-            .admin-modal[hidden], .admin-btn[hidden] { display:none !important; }
-            .admin-modal { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:18px; background:rgba(20,25,40,.55); }
-            .admin-modal-card { position:relative; width:min(100%,380px); padding:25px; border-radius:16px; background:#fff; box-shadow:0 20px 70px rgba(0,0,0,.2); color:#20263a; }
-            .admin-modal-card h3 { margin-bottom:8px; }
-            .admin-modal-card p { color:#778099; font-size:12px; line-height:1.5; margin-bottom:16px; }
-            .admin-modal-card input { width:100%; padding:12px; border:1px solid #dce1ec; border-radius:8px; margin-bottom:12px; color:#20263a; background:#fafbfe; }
-            .admin-login-submit { width:100%; }
-            .admin-modal-close { position:absolute; right:14px; top:10px; border:0; background:transparent; font-size:24px; color:#778099; cursor:pointer; }
-            #adminLoginMessage { margin-top:10px; color:#c83e50; font-size:11px; }
-            body.admin-editing [data-editable] { outline:2px dashed #635bdb; outline-offset:4px; border-radius:3px; cursor:text; }
-            @media(max-width:650px) { .header { align-items:flex-start; } .header-admin-controls { max-width:52%; } .header-admin-controls .status { display:none; } .admin-btn { padding:8px 9px; font-size:9px; } }
-        </style>
-    </head>
-
-    <body>
-        <div class="container">
-            <header class="header">
-                <div>
-                    <div class="logo">
-                        BBFS
-                        <span data-editable="logoResult">RESULT</span>
-                    </div>
-                    <div class="subtitle" data-editable="subtitle">DAILY RESULT TRACKER · CLEAN EDITION</div>
-                </div>
-                <div class="header-admin-controls">
-                    <button type="button" id="adminLoginBtn" class="admin-btn">LOGIN ADMIN</button>
-                    <button type="button" id="editPageTextBtn" class="admin-btn admin-edit-btn" hidden>✎ EDIT TULISAN</button>
-                    <button type="button" id="savePageTextBtn" class="admin-btn admin-save-btn" hidden>SIMPAN TULISAN</button>
-                    <button type="button" id="adminLogoutBtn" class="admin-btn admin-logout-btn" hidden>LOGOUT</button>
-                    <div class="status">● SYSTEM ACTIVE</div>
-                </div>
-            </header>
-
-            <section class="stats">
-                <div class="stat">
-                    <small data-editable="totalWinLabel">TOTAL MENANG</small>
-                    <h2 id="totalWin">0</h2>
-                </div>
-                <div class="stat">
-                    <small data-editable="totalLoseLabel">TOTAL KALAH</small>
-                    <h2 id="totalLose">0</h2>
-                </div>
-                <div class="stat">
-                    <small data-editable="activeDaysLabel">HARI TERCATAT</small>
-                    <h2 id="activeDays">0</h2>
-                </div>
-            </section>
-
-            <main class="main">
-                <section class="calendar-panel">
-                    <div class="top">
-                        <h2 id="monthYear"></h2>
-
-                        <div class="nav">
-                            <button onclick="changeMonth(-1)">‹</button>
-                            <button onclick="changeMonth(1)">›</button>
-                        </div>
-                    </div>
-
-                    <div class="search">
-                        <input
-                            type="text"
-                            id="searchEvent"
-                            placeholder="Cari catatan hasil..."
-                            oninput="renderCalendar()"
-                        />
-                    </div>
-
-                    <div class="calendar" id="calendar"></div>
-
-                    <div class="legend">
-                        <span>
-                            <i class="dot" style="background: #22c55e"></i>
-                            <span data-editable="legendWin">MENANG</span>
-                        </span>
-                        <span>
-                            <i class="dot" style="background: #ef4444"></i>
-                            <span data-editable="legendLose">KALAH</span>
-                        </span>
-                    </div>
-                </section>
-
-                <section class="editor-panel">
-                    <h3 class="editor-title" id="editorTitle">PILIH TANGGAL</h3>
-
-                    <p class="editor-sub" id="editorSubtitle">Klik tanggal kalender untuk mencatat hasil.</p>
-
-                    <p id="adminOnlyNotice" class="editor-sub" style="padding:10px 12px;background:#f3f4f6;border-radius:8px;">
-                        Login admin untuk menambah, mengubah, atau menghapus hasil.
-                    </p>
-                    <form id="eventForm">
-                        <div class="field">
-                            <label data-editable="resultLabel">HASIL</label>
-                            <select id="eventResult" required>
-                                <option value="MENANG">MENANG</option>
-                                <option value="KALAH">KALAH</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label data-editable="marketLabel">NAMA PASARAN</label>
-                            <input type="text" id="eventMarket" placeholder=" " required />
-                        </div>
-
-                        <div class="field">
-                            <label data-editable="noteLabel">CATATAN (OPSIONAL)</label>
-                            <textarea id="eventDescription" placeholder="Tulis catatan jika diperlukan..."></textarea>
-                        </div>
-
-                        <div class="actions">
-                            <button type="submit" class="btn save" id="saveButton">+ SIMPAN HASIL</button>
-                            <button type="button" class="btn cancel" onclick="resetForm()">RESET</button>
-                        </div>
-                    </form>
-
-                    <div class="event-list">
-                        <div
-                            style="
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IVEST 2D AMAN</title>
+    <meta name="description" content="DAILY RESULT TRACKER · CLEAN EDITION">
+
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://adm-x12.pages.dev/">
+    <link rel="icon" href="https://raw.githubusercontent.com/eyoeyogatuoz/img/refs/heads/main/afbflo.png">
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="IVEST 2D AMAN">
+    <meta property="og:title" content="IVEST 2D AMAN">
+    <meta property="og:description" content="DAILY RESULT TRACKER · CLEAN EDITION">
+    <meta property="og:url" content="https://adm-x12.pages.dev/m">
+    <meta property="og:image" content="https://adm-x12.pages.dev/">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <link href="https://fonts.cdnfonts.com/css/rubik-2" rel="stylesheet" />
+    <link href="https://fonts.cdnfonts.com/css/lexend?styles=170624" rel="stylesheet" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0b0b0d;
+        --panel: #151518;
+        --panel2: #1e1e22;
+        --border: #303035;
+        --red: #ed303b;
+        --muted: #888;
+        --white: #fff;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        color: var(--white);
+        font-family: 'Rubik', sans-serif !important;
+        padding: 25px;
+        background-image: url('https://raw.githubusercontent.com/eyoeyogatuoz/img/refs/heads/main/afbflo.png') !important;
+        background-position: center 40%;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+        position: relative;
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.534);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        z-index: -1;
+      }
+
+      .container {
+        max-width: 1250px;
+        margin: auto;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 15px;
+      }
+
+      .logo {
+        font-size: 32px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2px !important;
+        font-family: 'Lexend', sans-serif !important;
+      }
+
+      .logo span {
+        color: var(--red);
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 6px;
+        letter-spacing: 1px;
+      }
+
+      .status {
+        background: #281417;
+        color: #ff646c;
+        padding: 10px 14px;
+        font-size: 11px;
+        border-radius: 5px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .stat {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 17px;
+      }
+
+      .stat small {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .stat h2 {
+        margin-top: 10px;
+        font-size: 26px;
+      }
+
+      .stat h2 span {
+        color: var(--red);
+      }
+
+      .main {
+        display: grid;
+        grid-template-columns: 1.65fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .calendar-panel,
+      .editor-panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        gap: 10px;
+      }
+
+      .top h2 {
+        font-size: 19px;
+        text-transform: uppercase;
+      }
+
+      .nav {
+        display: flex;
+        gap: 7px;
+      }
+
+      button {
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .nav button {
+        width: 35px;
+        height: 35px;
+        background: var(--panel2);
+        border: 1px solid var(--border);
+        color: white;
+        border-radius: 5px;
+        font-size: 18px;
+      }
+
+      .nav button:hover {
+        background: var(--red);
+      }
+
+      .today-btn {
+        background: #2c1719;
+        border: 1px solid #5b292e;
+        color: #ff777e;
+        padding: 9px 12px;
+        border-radius: 5px;
+        font-size: 11px;
+      }
+
+      .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .day {
+        text-align: center;
+        color: var(--muted);
+        font-size: 10px;
+        padding: 10px 0;
+        font-weight: bold;
+      }
+
+      .date {
+        min-height: 100px;
+        background: #1d1d21;
+        border: 1px solid #2d2d32;
+        border-radius: 6px;
+        padding: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+        min-width: 0;
+      }
+
+      .date:hover {
+        border-color: var(--red);
+        background: #292023;
+      }
+
+      .date.selected {
+        border: 2px solid var(--red);
+        background: #321a1e;
+      }
+
+      .date.today {
+        box-shadow: inset 0 0 0 1px #ed303b;
+      }
+
+      .date.empty {
+        background: transparent;
+        border: none;
+        cursor: default;
+      }
+
+      .date-number {
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      .today-label {
+        color: #ff666e;
+        font-size: 8px;
+        display: block;
+        margin-top: 3px;
+      }
+
+      .event-chip {
+        padding: 5px;
+        margin-top: 4px;
+        font-size: 9px;
+        border-radius: 3px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .mma {
+        background: #421d24;
+        color: #ff7b86;
+      }
+
+      .boxing {
+        background: #242e45;
+        color: #90b9ff;
+      }
+
+      .other {
+        background: #3a3020;
+        color: #f3ce83;
+      }
+
+      .more {
+        color: #aaa;
+        font-size: 9px;
+        margin-top: 4px;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 18px;
+      }
+
+      .legend span {
+        color: #aaa;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .editor-panel {
+        position: sticky;
+        top: 20px;
+      }
+
+      .editor-title {
+        font-size: 17px;
+        margin-bottom: 5px;
+      }
+
+      .editor-sub {
+        color: var(--muted);
+        font-size: 11px;
+        margin-bottom: 20px;
+      }
+
+      .field {
+        margin-bottom: 14px;
+      }
+
+      .field label {
+        display: block;
+        font-size: 10px;
+        color: #aaa;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .field input,
+      .field textarea,
+      .field select {
+        width: 100%;
+        background: #222226;
+        border: 1px solid #38383d;
+        border-radius: 5px;
+        padding: 12px;
+        color: white;
+        outline: none;
+        font-size: 12px;
+      }
+
+      .field input:focus,
+      .field textarea:focus,
+      .field select:focus {
+        border-color: var(--red);
+      }
+
+      .field textarea {
+        resize: vertical;
+        min-height: 75px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 11px 15px;
+        border-radius: 5px;
+        border: none;
+        font-size: 11px;
+        font-weight: bold;
+      }
+
+      .save {
+        background: var(--red);
+        color: white;
+      }
+
+      .cancel {
+        background: #333;
+        color: white;
+      }
+
+      .clear {
+        background: #482025;
+        color: #ff777e;
+      }
+
+      .event-list {
+        border-top: 1px solid var(--border);
+        margin-top: 20px;
+        padding-top: 15px;
+      }
+
+      .event-list h4 {
+        font-size: 11px;
+        color: #aaa;
+        margin-bottom: 12px;
+      }
+
+      .event-item {
+        background: #222226;
+        border: 1px solid #333;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 8px;
+      }
+
+      .event-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .event-head strong {
+        font-size: 12px;
+      }
+
+      .category {
+        font-size: 9px;
+        color: #ff777e;
+      }
+
+      .event-meta {
+        font-size: 10px;
+        color: #888;
+        margin-top: 7px;
+        line-height: 1.6;
+      }
+
+      .event-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .event-actions button {
+        background: none;
+        border: none;
+        color: #aaa;
+        font-size: 10px;
+      }
+
+      .event-actions button:hover {
+        color: var(--red);
+      }
+
+      .empty-message {
+        color: #777;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      .search {
+        margin-bottom: 17px;
+      }
+
+      .search input {
+        width: 100%;
+        background: #222226;
+        border: 1px solid #38383d;
+        border-radius: 5px;
+        padding: 11px;
+        color: white;
+        outline: none;
+      }
+
+      .search input:focus {
+        border-color: var(--red);
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 25px;
+        color: #666;
+        font-size: 10px;
+      }
+
+      @media (max-width: 850px) {
+        .main {
+          grid-template-columns: 1fr;
+        }
+
+        .editor-panel {
+          position: static;
+        }
+      }
+
+      @media (max-width: 500px) {
+        body {
+          padding: 12px 7px;
+        }
+
+        .logo {
+          font-size: 20px;
+        }
+
+        .stats {
+          gap: 6px;
+        }
+
+        .stat {
+          padding: 11px 8px;
+        }
+
+        .stat h2 {
+          font-size: 20px;
+        }
+
+        .stat small {
+          font-size: 8px;
+        }
+
+        .calendar-panel,
+        .editor-panel {
+          padding: 10px;
+        }
+
+        .calendar {
+          gap: 3px;
+        }
+
+        .date {
+          min-height: 70px;
+          padding: 5px 3px;
+        }
+
+        .date-number {
+          font-size: 10px;
+        }
+
+        .event-chip {
+          font-size: 7px;
+          padding: 3px;
+        }
+
+        .day {
+          font-size: 8px;
+        }
+
+        .top h2 {
+          font-size: 15px;
+        }
+      }
+
+      /* HASIL BBFS DI KALENDER */
+      .event-chip.win {
+        background: rgba(34, 197, 94, 0.2) !important;
+        color: #4ade80 !important;
+        border-left: 2px solid #22c55e;
+      }
+
+      .event-chip.lose {
+        background: rgba(239, 68, 68, 0.2) !important;
+        color: #f87171 !important;
+        border-left: 2px solid #ef4444;
+      }
+
+      .result-badge {
+        display: inline-block;
+        padding: 5px 8px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .result-badge.win {
+        color: #4ade80;
+        background: rgba(34, 197, 94, 0.16);
+      }
+
+      .result-badge.lose {
+        color: #f87171;
+        background: rgba(239, 68, 68, 0.16);
+      }
+
+      /* ===== ALT STYLE V4: CLEAN LIGHT DASHBOARD ===== */
+      :root {
+        --bg: #f3f5fb;
+        --panel: #ffffff;
+        --panel2: #f1f3f9;
+        --border: #e3e7f0;
+        --red: #635bdb;
+        --muted: #778099;
+        --white: #20263a;
+      }
+
+      body {
+        background: radial-gradient(circle at 8% 0%, rgba(99, 91, 219, 0.1), transparent 28rem), #f3f5fb;
+        color: #20263a;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        padding: 30px 22px;
+      }
+
+      .container {
+        max-width: 1320px;
+      }
+
+      .header {
+        background: #fff;
+        border: 1px solid #e5e8f1;
+        border-radius: 18px;
+        padding: 20px 24px;
+        box-shadow: 0 8px 30px rgba(35, 45, 80, 0.045);
+        margin-bottom: 20px;
+      }
+
+      .logo {
+        color: #20263a;
+        font-size: 24px;
+        letter-spacing: -0.8px;
+      }
+
+      .logo span {
+        color: #635bdb;
+      }
+
+      .subtitle {
+        color: #8991a6;
+        letter-spacing: 1.6px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .status {
+        background: #eaf8f0;
+        color: #20945a;
+        border: 1px solid #d5f0e0;
+        border-radius: 999px;
+        padding: 9px 14px;
+        font-weight: 800;
+      }
+
+      .stats {
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .stat {
+        position: relative;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #e5e8f1;
+        border-radius: 16px;
+        padding: 19px 20px;
+        box-shadow: 0 7px 24px rgba(35, 45, 80, 0.035);
+      }
+
+      .stat::after {
+        content: '';
+        position: absolute;
+        width: 5px;
+        inset: 0 auto 0 0;
+        background: #635bdb;
+      }
+
+      .stat:nth-child(1)::after {
+        background: #20a66a;
+      }
+
+      .stat:nth-child(2)::after {
+        background: #e05262;
+      }
+
+      .stat:nth-child(3)::after {
+        background: #635bdb;
+      }
+
+      .stat small {
+        color: #818aa1;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+      }
+
+      .stat h2 {
+        color: #20263a;
+        font-size: 30px;
+        margin-top: 8px;
+        letter-spacing: -1px;
+      }
+
+      .main {
+        gap: 18px;
+      }
+
+      .calendar-panel,
+      .editor-panel {
+        background: #fff;
+        border: 1px solid #e5e8f1;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 8px 30px rgba(35, 45, 80, 0.045);
+      }
+
+      .top {
+        padding-bottom: 15px;
+        border-bottom: 1px solid #edf0f5;
+        margin-bottom: 14px;
+      }
+
+      .top h2 {
+        color: #252b40;
+        font-size: 18px;
+        letter-spacing: -0.3px;
+      }
+
+      .nav button {
+        background: #f3f4fa;
+        border: 1px solid #e5e8f1;
+        color: #525b75;
+        border-radius: 10px;
+        font-weight: 700;
+      }
+
+      .nav button:hover {
+        background: #635bdb;
+        color: #fff;
+        border-color: #635bdb;
+      }
+
+      .today-btn {
+        background: #efefff;
+        border: 1px solid #dedcff;
+        color: #5b54c7;
+        border-radius: 9px;
+        font-weight: 800;
+      }
+
+      .calendar {
+        gap: 7px;
+      }
+
+      .day {
+        color: #8991a6;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        padding: 11px 0;
+      }
+
+      .date {
+        min-height: 105px;
+        background: #fafbfe;
+        border: 1px solid #edf0f5;
+        border-radius: 11px;
+        padding: 9px;
+        transition:
+          border-color 0.18s,
+          background 0.18s,
+          transform 0.18s;
+      }
+
+      .date:hover {
+        background: #f5f4ff;
+        border-color: #aaa5ef;
+        transform: translateY(-1px);
+      }
+
+      .date.selected {
+        background: #f0efff;
+        border: 2px solid #756de4;
+      }
+
+      .date.today {
+        box-shadow: inset 0 0 0 1px #756de4;
+      }
+
+      .date-number {
+        color: #313951;
+        font-size: 12px;
+        margin-bottom: 9px;
+      }
+
+      .today-label {
+        color: #635bdb;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+      }
+
+      .event-chip {
+        border-radius: 5px;
+        padding: 5px 6px;
+        font-size: 9px;
+        font-weight: 800;
+      }
+
+      .event-chip.win {
+        background: #e5f7ed !important;
+        color: #168451 !important;
+        border-left: 3px solid #22a568;
+      }
+
+      .event-chip.lose {
+        background: #ffeaed !important;
+        color: #c83e50 !important;
+        border-left: 3px solid #e05262;
+      }
+
+      .more {
+        color: #8790a6;
+      }
+
+      .legend {
+        gap: 17px;
+        margin-top: 17px;
+      }
+
+      .legend span {
+        color: #737d95;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+      }
+
+      .editor-panel {
+        top: 20px;
+      }
+
+      .editor-title {
+        color: #252b40;
+        font-size: 18px;
+        letter-spacing: -0.3px;
+      }
+
+      .editor-sub {
+        color: #8991a6;
+        line-height: 1.6;
+      }
+
+      .field label {
+        color: #68728c;
+        font-size: 10px;
+        letter-spacing: 0.55px;
+      }
+
+      .field input,
+      .field textarea,
+      .field select,
+      .search input {
+        background: #fafbfe;
+        border: 1px solid #e1e5ef;
+        border-radius: 9px;
+        color: #252b40;
+        padding: 12px 13px;
+        font-size: 12px;
+      }
+
+      .field input::placeholder,
+      .field textarea::placeholder,
+      .search input::placeholder {
+        color: #a3aabd;
+      }
+
+      .field input:focus,
+      .field textarea:focus,
+      .field select:focus,
+      .search input:focus {
+        border-color: #827bea;
+        box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.1);
+      }
+
+      .btn {
+        border-radius: 9px;
+        padding: 12px 16px;
+        font-size: 10px;
+        letter-spacing: 0.3px;
+      }
+
+      .save {
+        background: #635bdb;
+        color: #fff;
+        box-shadow: 0 5px 12px rgba(99, 91, 219, 0.2);
+      }
+
+      .save:hover {
+        background: #5149c7;
+      }
+
+      .cancel {
+        background: #eef0f6;
+        color: #66708a;
+      }
+
+      .clear {
+        background: #ffeaed;
+        color: #c83e50;
+      }
+
+      .event-list {
+        border-top: 1px solid #edf0f5;
+      }
+
+      .event-list h4 {
+        color: #737d95;
+        letter-spacing: 0.5px;
+      }
+
+      .event-item {
+        background: #fafbfe;
+        border: 1px solid #e9edf5;
+        border-radius: 10px;
+        padding: 13px;
+      }
+
+      .event-meta {
+        color: #8991a6;
+        font-size: 11px;
+      }
+
+      .result-badge.win {
+        color: #168451;
+        background: #e5f7ed;
+      }
+
+      .result-badge.lose {
+        color: #c83e50;
+        background: #ffeaed;
+      }
+
+      .event-actions button {
+        color: #7a849b;
+        font-weight: 800;
+      }
+
+      .event-actions button:hover {
+        color: #635bdb;
+      }
+
+      .empty-message {
+        color: #929aaf;
+      }
+
+      .footer {
+        color: #9aa2b5;
+      }
+
+      @media (max-width: 500px) {
+        body {
+          padding: 12px 8px;
+        }
+
+        .header {
+          padding: 15px;
+          border-radius: 13px;
+        }
+
+        .stats {
+          gap: 7px;
+        }
+
+        .stat {
+          padding: 13px 9px;
+          border-radius: 12px;
+        }
+
+        .stat h2 {
+          font-size: 22px;
+        }
+
+        .calendar-panel,
+        .editor-panel {
+          padding: 12px 9px;
+          border-radius: 13px;
+        }
+
+        .date {
+          min-height: 74px;
+          padding: 6px 4px;
+        }
+
+        .event-chip {
+          font-size: 7px;
+          padding: 3px;
+        }
+      }
+
+      /* ADMIN TEXT EDITOR */
+      .header-admin-controls {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .admin-btn {
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 13px;
+        background: #635bdb;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .admin-btn:hover {
+        filter: brightness(.94);
+      }
+
+      .admin-edit-btn {
+        background: #eaf8f0;
+        color: #168451;
+        border: 1px solid #ccebd9;
+      }
+
+      .admin-save-btn {
+        background: #168451;
+      }
+
+      .admin-logout-btn {
+        background: #eef0f6;
+        color: #68728c;
+      }
+
+      .admin-modal[hidden],
+      .admin-btn[hidden] {
+        display: none !important;
+      }
+
+      .admin-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: rgba(20, 25, 40, .55);
+      }
+
+      .admin-modal-card {
+        position: relative;
+        width: min(100%, 380px);
+        padding: 25px;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 20px 70px rgba(0, 0, 0, .2);
+        color: #20263a;
+      }
+
+      .admin-modal-card h3 {
+        margin-bottom: 8px;
+      }
+
+      .admin-modal-card p {
+        color: #778099;
+        font-size: 12px;
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+
+      .admin-modal-card input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dce1ec;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        color: #20263a;
+        background: #fafbfe;
+      }
+
+      .admin-login-submit {
+        width: 100%;
+      }
+
+      .admin-modal-close {
+        position: absolute;
+        right: 14px;
+        top: 10px;
+        border: 0;
+        background: transparent;
+        font-size: 24px;
+        color: #778099;
+        cursor: pointer;
+      }
+
+      #adminLoginMessage {
+        margin-top: 10px;
+        color: #c83e50;
+        font-size: 11px;
+      }
+
+      body.admin-editing [data-editable] {
+        outline: 2px dashed #635bdb;
+        outline-offset: 4px;
+        border-radius: 3px;
+        cursor: text;
+      }
+
+      @media(max-width:650px) {
+        .header {
+          align-items: flex-start;
+        }
+
+        .header-admin-controls {
+          max-width: 52%;
+        }
+
+        .header-admin-controls .status {
+          display: none;
+        }
+
+        .admin-btn {
+          padding: 8px 9px;
+          font-size: 9px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <div class="logo">
+            BBFS
+            <span data-editable="logoResult">RESULT</span>
+          </div>
+          <div class="subtitle" data-editable="subtitle">DAILY RESULT TRACKER · CLEAN EDITION</div>
+        </div>
+        <div class="header-admin-controls">
+          <button type="button" id="adminLoginBtn" class="admin-btn">LOGIN ADMIN</button>
+          <button type="button" id="editPageTextBtn" class="admin-btn admin-edit-btn" hidden>✎ EDIT TULISAN</button>
+          <button type="button" id="savePageTextBtn" class="admin-btn admin-save-btn" hidden>SIMPAN TULISAN</button>
+          <button type="button" id="adminLogoutBtn" class="admin-btn admin-logout-btn" hidden>LOGOUT</button>
+          <div class="status">● SYSTEM ACTIVE</div>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="stat">
+          <small data-editable="totalWinLabel">TOTAL MENANG</small>
+          <h2 id="totalWin">0</h2>
+        </div>
+        <div class="stat">
+          <small data-editable="totalLoseLabel">TOTAL KALAH</small>
+          <h2 id="totalLose">0</h2>
+        </div>
+        <div class="stat">
+          <small data-editable="activeDaysLabel">HARI TERCATAT</small>
+          <h2 id="activeDays">0</h2>
+        </div>
+      </section>
+
+      <main class="main">
+        <section class="calendar-panel">
+          <div class="top">
+            <h2 id="monthYear"></h2>
+
+            <div class="nav">
+              <button onclick="changeMonth(-1)">‹</button>
+              <button onclick="changeMonth(1)">›</button>
+            </div>
+          </div>
+
+          <div class="search">
+            <input type="text" id="searchEvent" placeholder="Cari catatan hasil..." oninput="renderCalendar()" />
+          </div>
+
+          <div class="calendar" id="calendar"></div>
+
+          <div class="legend">
+            <span>
+              <i class="dot" style="background: #22c55e"></i>
+              <span data-editable="legendWin">MENANG</span>
+            </span>
+            <span>
+              <i class="dot" style="background: #ef4444"></i>
+              <span data-editable="legendLose">KALAH</span>
+            </span>
+          </div>
+        </section>
+
+        <section class="editor-panel">
+          <h3 class="editor-title" id="editorTitle">PILIH TANGGAL</h3>
+
+          <p class="editor-sub" id="editorSubtitle">Klik tanggal kalender untuk mencatat hasil.</p>
+
+          <p id="adminOnlyNotice" class="editor-sub" style="padding:10px 12px;background:#f3f4f6;border-radius:8px;">
+            Login admin untuk menambah, mengubah, atau menghapus hasil.
+          </p>
+          <form id="eventForm">
+            <div class="field">
+              <label data-editable="resultLabel">HASIL</label>
+              <select id="eventResult" required>
+                <option value="MENANG">MENANG</option>
+                <option value="KALAH">KALAH</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label data-editable="marketLabel">NAMA PASARAN</label>
+              <input type="text" id="eventMarket" placeholder=" " required />
+            </div>
+
+            <div class="field">
+              <label data-editable="noteLabel">CATATAN (OPSIONAL)</label>
+              <textarea id="eventDescription" placeholder="Tulis catatan jika diperlukan..."></textarea>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn save" id="saveButton">+ SIMPAN HASIL</button>
+              <button type="button" class="btn cancel" onclick="resetForm()">RESET</button>
+            </div>
+          </form>
+
+          <div class="event-list">
+            <div style="
                                 display: flex;
                                 justify-content: space-between;
                                 align-items: center;
                                 margin-bottom: 12px;
                                 gap: 8px;
-                            "
-                        >
-                            <h4 data-editable="eventListTitle">HASIL PADA TANGGAL TERPILIH</h4>
+                            ">
+              <h4 data-editable="eventListTitle">HASIL PADA TANGGAL TERPILIH</h4>
 
-                            <button
-                                type="button"
-                                onclick="deleteAllEvents()"
-                                style="
+              <button type="button" onclick="deleteAllEvents()" style="
                                     background: #000000;
                                     color: #ffffff;
                                     border: 0;
@@ -1065,447 +1235,443 @@ body::before {
                                     border-radius: 5px;
                                     font-size: 10px;
                                     cursor: pointer;
-                                "
-                             data-editable="deleteAllLabel">HAPUS SEMUA</button>
-                        </div>
+                                " data-editable="deleteAllLabel">HAPUS SEMUA</button>
+            </div>
 
-                        <div id="eventList">
-                            <p class="empty-message">Belum ada tanggal dipilih.</p>
-                        </div>
-                    </div>
-                </section>
-            </main>
+            <div id="eventList">
+              <p class="empty-message">Belum ada tanggal dipilih.</p>
+            </div>
+          </div>
+        </section>
+      </main>
 
-            <div class="footer" data-editable="footer">BBFS RESULT CALENDAR © 2026</div>
-        </div>
+      <div class="footer" data-editable="footer">BBFS RESULT CALENDAR © 2026</div>
+    </div>
 
+    <div id="adminLoginModal" class="admin-modal" hidden>
+      <form id="adminLoginForm" class="admin-modal-card">
+        <button type="button" id="closeAdminModal" class="admin-modal-close" aria-label="Tutup">×</button>
+        <h3>LOGIN ADMIN</h3>
+        <p>Masukkan password admin untuk mengubah tulisan website.</p>
+        <input type="password" id="adminPassword" placeholder="Password admin" autocomplete="current-password" required>
+        <button type="submit" class="admin-btn admin-login-submit">MASUK</button>
+        <div id="adminLoginMessage" role="status"></div>
+      </form>
+    </div>
+    <script>
+      let current = new Date();
+      let selected = null;
+      let editing = null;
+      // Penyimpanan BBFS terpisah dari data kalender boxing sebelumnya.
+      let data = JSON.parse(localStorage.getItem('bbfsResultCalendarV1') || '{}');
+      const months = [
+        'JANUARI',
+        'FEBRUARI',
+        'MARET',
+        'APRIL',
+        'MEI',
+        'JUNI',
+        'JULI',
+        'AGUSTUS',
+        'SEPTEMBER',
+        'OKTOBER',
+        'NOVEMBER',
+        'DESEMBER',
+      ];
+      const days = ['MIN', 'SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB'];
 
-        <div id="adminLoginModal" class="admin-modal" hidden>
-            <form id="adminLoginForm" class="admin-modal-card">
-                <button type="button" id="closeAdminModal" class="admin-modal-close" aria-label="Tutup">×</button>
-                <h3>LOGIN ADMIN</h3>
-                <p>Masukkan password admin untuk mengubah tulisan website.</p>
-                <input type="password" id="adminPassword" placeholder="Password admin" autocomplete="current-password" required>
-                <button type="submit" class="admin-btn admin-login-submit">MASUK</button>
-                <div id="adminLoginMessage" role="status"></div>
-            </form>
-        </div>
-        <script>
-            let current = new Date();
-            let selected = null;
-            let editing = null;
+      function keyDate(y, m, d) {
+        return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
 
-            // Penyimpanan BBFS terpisah dari data kalender boxing sebelumnya.
-            let data = JSON.parse(localStorage.getItem('bbfsResultCalendarV1') || '{}');
+      function persist() {
+        localStorage.setItem('bbfsResultCalendarV1', JSON.stringify(data));
+      }
 
-            const months = [
-                'JANUARI',
-                'FEBRUARI',
-                'MARET',
-                'APRIL',
-                'MEI',
-                'JUNI',
-                'JULI',
-                'AGUSTUS',
-                'SEPTEMBER',
-                'OKTOBER',
-                'NOVEMBER',
-                'DESEMBER',
-            ];
-            const days = ['MIN', 'SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB'];
+      function resultClass(result) {
+        return result === 'MENANG' ? 'win' : 'lose';
+      }
 
-            function keyDate(y, m, d) {
-                return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-            }
+      function renderCalendar() {
+        const y = current.getFullYear();
+        const m = current.getMonth();
+        document.getElementById('monthYear').textContent = months[m] + ' ' + y;
+        const calendar = document.getElementById('calendar');
+        calendar.innerHTML = '';
+        days.forEach((day) => {
+          const el = document.createElement('div');
+          el.className = 'day';
+          el.textContent = day;
+          calendar.appendChild(el);
+        });
+        const first = new Date(y, m, 1).getDay();
+        const total = new Date(y, m + 1, 0).getDate();
+        for (let i = 0; i < first; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'date empty';
+          calendar.appendChild(empty);
+        }
+        const today = new Date();
+        const search = document.getElementById('searchEvent').value.toLowerCase();
+        for (let d = 1; d <= total; d++) {
+          const key = keyDate(y, m, d);
+          const cell = document.createElement('div');
+          cell.className = 'date';
+          if (key === selected) cell.classList.add('selected');
+          if (d === today.getDate() && m === today.getMonth() && y === today.getFullYear()) {
+            cell.classList.add('today');
+          }
+          const number = document.createElement('div');
+          number.className = 'date-number';
+          number.textContent = d;
+          cell.appendChild(number);
+          if (d === today.getDate() && m === today.getMonth() && y === today.getFullYear()) {
+            const label = document.createElement('span');
+            label.className = 'today-label';
+            label.textContent = 'TODAY';
+            number.appendChild(label);
+          }
+          const list = data[key] || [];
+          const filtered = list.filter((entry) =>
+            (entry.result + ' ' + (entry.market || '') + ' ' + (entry.note || ''))
+            .toLowerCase()
+            .includes(search)
+          );
+          filtered.slice(0, 3).forEach((entry) => {
+            const chip = document.createElement('div');
+            chip.className = 'event-chip ' + resultClass(entry.result);
+            chip.textContent = entry.result;
+            cell.appendChild(chip);
+          });
+          if (filtered.length > 3) {
+            const more = document.createElement('div');
+            more.className = 'more';
+            more.textContent = '+' + (filtered.length - 3) + ' lainnya';
+            cell.appendChild(more);
+          }
+          if (search && filtered.length === 0) cell.style.opacity = '.35';
+          cell.onclick = () => selectDate(key);
+          calendar.appendChild(cell);
+        }
+        updateStats();
+      }
 
-            function persist() {
-                localStorage.setItem('bbfsResultCalendarV1', JSON.stringify(data));
-            }
+      function selectDate(key) {
+        selected = key;
+        editing = null;
+        document.getElementById('editorTitle').textContent = 'CATAT HASIL';
+        document.getElementById('editorSubtitle').textContent = 'Tanggal: ' + key;
+        resetFields();
+        renderEvents();
+        renderCalendar();
+        if (window.innerWidth <= 850) {
+          document.querySelector('.editor-panel').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+      }
 
-            function resultClass(result) {
-                return result === 'MENANG' ? 'win' : 'lose';
-            }
+      function resetFields() {
+        document.getElementById('eventForm').reset();
+        document.getElementById('eventResult').value = 'MENANG';
+        document.getElementById('eventMarket').value = '';
+        editing = null;
+        document.getElementById('saveButton').textContent = '+ SIMPAN HASIL';
+      }
 
-            function renderCalendar() {
-                const y = current.getFullYear();
-                const m = current.getMonth();
-                document.getElementById('monthYear').textContent = months[m] + ' ' + y;
+      function resetForm() {
+        resetFields();
+      }
+      document.getElementById('eventForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!adminState.loggedIn) {
+          alert('Login admin terlebih dahulu untuk mencatat hasil.');
+          return;
+        }
+        if (!selected) {
+          alert('Pilih tanggal terlebih dahulu!');
+          return;
+        }
+        const result = document.getElementById('eventResult').value;
+        const market = document.getElementById('eventMarket').value.trim();
+        const note = document.getElementById('eventDescription').value.trim();
+        if (!market) {
+          alert('Isi nama pasaran terlebih dahulu!');
+          return;
+        }
+        const entry = {
+          id: editing || Date.now(),
+          result: result,
+          market: market,
+          note: note,
+        };
+        if (!data[selected]) data[selected] = [];
+        if (editing) {
+          data[selected] = data[selected].map((item) => (item.id === editing ? entry : item));
+        } else {
+          data[selected].push(entry);
+        }
+        persist();
+        resetFields();
+        renderEvents();
+        renderCalendar();
+      });
 
-                const calendar = document.getElementById('calendar');
-                calendar.innerHTML = '';
+      function renderEvents() {
+        const box = document.getElementById('eventList');
+        const list = data[selected] || [];
+        box.innerHTML = '';
+        if (!list.length) {
+          box.innerHTML = '<p class="empty-message">Belum ada hasil pada tanggal ini.</p>';
+          return;
+        }
+        list.forEach((entry) => {
+          const item = document.createElement('div');
+          item.className = 'event-item';
+          const head = document.createElement('div');
+          head.className = 'event-head';
+          const title = document.createElement('strong');
+          title.className = 'result-badge ' + resultClass(entry.result);
+          title.textContent = entry.result + ' · ' + (entry.market || 'TANPA NAMA PASARAN');
+          const meta = document.createElement('div');
+          meta.className = 'event-meta';
+          meta.textContent = entry.note || 'Tidak ada catatan tambahan.';
+          head.appendChild(title);
+          const actions = document.createElement('div');
+          actions.className = 'event-actions';
+          actions.style.display = adminState.loggedIn ? '' : 'none';
+          const edit = document.createElement('button');
+          edit.textContent = 'EDIT';
+          edit.onclick = () => editEvent(entry.id);
+          const del = document.createElement('button');
+          del.textContent = 'HAPUS';
+          del.onclick = () => deleteEvent(entry.id);
+          actions.append(edit, del);
+          item.append(head, meta, actions);
+          box.appendChild(item);
+        });
+      }
 
-                days.forEach((day) => {
-                    const el = document.createElement('div');
-                    el.className = 'day';
-                    el.textContent = day;
-                    calendar.appendChild(el);
-                });
+      function editEvent(id) {
+        if (!adminState.loggedIn) return alert('Login admin terlebih dahulu.');
+        const entry = (data[selected] || []).find((item) => item.id === id);
+        if (!entry) return;
+        editing = id;
+        document.getElementById('editorTitle').textContent = 'EDIT HASIL';
+        document.getElementById('eventResult').value = entry.result;
+        document.getElementById('eventMarket').value = entry.market || '';
+        document.getElementById('eventDescription').value = entry.note || '';
+        document.getElementById('saveButton').textContent = 'SIMPAN PERUBAHAN';
+        document.getElementById('eventResult').scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+      }
 
-                const first = new Date(y, m, 1).getDay();
-                const total = new Date(y, m + 1, 0).getDate();
+      function deleteEvent(id) {
+        if (!adminState.loggedIn) return alert('Login admin terlebih dahulu.');
+        if (!confirm('Yakin ingin menghapus catatan hasil ini?')) return;
+        data[selected] = (data[selected] || []).filter((entry) => entry.id !== id);
+        if (data[selected].length === 0) delete data[selected];
+        persist();
+        resetFields();
+        renderEvents();
+        renderCalendar();
+      }
 
-                for (let i = 0; i < first; i++) {
-                    const empty = document.createElement('div');
-                    empty.className = 'date empty';
-                    calendar.appendChild(empty);
-                }
+      function deleteAllEvents() {
+        if (!adminState.loggedIn) return alert('Login admin terlebih dahulu.');
+        if (!selected) {
+          alert('Pilih tanggal terlebih dahulu!');
+          return;
+        }
+        const list = data[selected] || [];
+        if (!list.length) {
+          alert('Belum ada hasil pada tanggal ini!');
+          return;
+        }
+        if (!confirm('Yakin ingin menghapus SEMUA catatan pada tanggal ini?')) return;
+        delete data[selected];
+        persist();
+        resetFields();
+        renderEvents();
+        renderCalendar();
+        alert('Semua catatan tanggal ini berhasil dihapus!');
+      }
 
-                const today = new Date();
-                const search = document.getElementById('searchEvent').value.toLowerCase();
+      function updateStats() {
+        const all = Object.values(data).flat();
+        const totalWin = all.filter((entry) => entry.result === 'MENANG').length;
+        const totalLose = all.filter((entry) => entry.result === 'KALAH').length;
+        const prefix = current.getFullYear() + '-' + String(current.getMonth() + 1).padStart(2, '0');
+        const activeDays = Object.entries(data).filter(
+          ([key, list]) => key.startsWith(prefix) && list.length > 0
+        ).length;
+        document.getElementById('totalWin').textContent = totalWin;
+        document.getElementById('totalLose').textContent = totalLose;
+        document.getElementById('activeDays').textContent = activeDays;
+      }
 
-                for (let d = 1; d <= total; d++) {
-                    const key = keyDate(y, m, d);
-                    const cell = document.createElement('div');
-                    cell.className = 'date';
+      function changeMonth(n) {
+        current = new Date(current.getFullYear(), current.getMonth() + n, 1);
+        selected = null;
+        document.getElementById('editorTitle').textContent = 'PILIH TANGGAL';
+        document.getElementById('editorSubtitle').textContent = 'Klik tanggal kalender untuk mencatat hasil.';
+        document.getElementById('eventList').innerHTML =
+          '<p class="empty-message">Belum ada tanggal dipilih.</p>';
+        resetFields();
+        renderCalendar();
+      }
+      // Admin-only text editing. Authentication and shared storage are handled by the Cloudflare Worker.
+      const adminState = {
+        loggedIn: false,
+        editing: false
+      };
+      const textApi = '/api/texts';
+      const editableTextEls = () => Array.from(document.querySelectorAll('[data-editable]'));
 
-                    if (key === selected) cell.classList.add('selected');
-                    if (d === today.getDate() && m === today.getMonth() && y === today.getFullYear()) {
-                        cell.classList.add('today');
-                    }
+      function applySavedTexts(texts) {
+        if (!texts || typeof texts !== 'object') return;
+        editableTextEls().forEach((el) => {
+          const key = el.dataset.editable;
+          if (typeof texts[key] === 'string') el.textContent = texts[key];
+        });
+      }
+      async function loadSharedTexts() {
+        try {
+          const response = await fetch(textApi, {
+            credentials: 'same-origin'
+          });
+          if (response.ok) applySavedTexts(await response.json());
+        } catch (error) {
+          console.warn('Tidak dapat memuat tulisan online:', error);
+        }
+      }
 
-                    const number = document.createElement('div');
-                    number.className = 'date-number';
-                    number.textContent = d;
-                    cell.appendChild(number);
+      function setAdminUI(loggedIn) {
+        adminState.loggedIn = loggedIn;
+        document.getElementById('adminLoginBtn').hidden = loggedIn;
+        document.getElementById('editPageTextBtn').hidden = !loggedIn;
+        document.getElementById('adminLogoutBtn').hidden = !loggedIn;
+        if (!loggedIn) stopTextEditing();
+        // Kunci seluruh kontrol pencatatan sampai admin login.
+        document.querySelectorAll('#eventForm input, #eventForm select, #eventForm textarea, #eventForm button').forEach((el) => {
+          el.disabled = !loggedIn;
+        });
+        document.getElementById('adminOnlyNotice').hidden = loggedIn;
+        document.querySelectorAll('.event-actions button, .event-list button[onclick="deleteAllEvents()"], .event-list button[onclick]').forEach((el) => {
+          el.disabled = !loggedIn;
+          el.style.display = loggedIn ? '' : 'none';
+        });
+        document.querySelectorAll('.event-actions').forEach((el) => {
+          el.style.display = loggedIn ? '' : 'none';
+        });
+      }
 
-                    if (d === today.getDate() && m === today.getMonth() && y === today.getFullYear()) {
-                        const label = document.createElement('span');
-                        label.className = 'today-label';
-                        label.textContent = 'TODAY';
-                        number.appendChild(label);
-                    }
+      function startTextEditing() {
+        if (!adminState.loggedIn) return;
+        adminState.editing = true;
+        document.body.classList.add('admin-editing');
+        editableTextEls().forEach((el) => {
+          el.contentEditable = 'true';
+          el.spellcheck = false;
+        });
+        document.getElementById('editPageTextBtn').hidden = true;
+        document.getElementById('savePageTextBtn').hidden = false;
+      }
 
-                    const list = data[key] || [];
-                    const filtered = list.filter((entry) =>
-                        (entry.result + ' ' + (entry.market || '') + ' ' + (entry.note || ''))
-                            .toLowerCase()
-                            .includes(search)
-                    );
-
-                    filtered.slice(0, 3).forEach((entry) => {
-                        const chip = document.createElement('div');
-                        chip.className = 'event-chip ' + resultClass(entry.result);
-                        chip.textContent = entry.result;
-                        cell.appendChild(chip);
-                    });
-
-                    if (filtered.length > 3) {
-                        const more = document.createElement('div');
-                        more.className = 'more';
-                        more.textContent = '+' + (filtered.length - 3) + ' lainnya';
-                        cell.appendChild(more);
-                    }
-
-                    if (search && filtered.length === 0) cell.style.opacity = '.35';
-                    cell.onclick = () => selectDate(key);
-                    calendar.appendChild(cell);
-                }
-
-                updateStats();
-            }
-
-            function selectDate(key) {
-                selected = key;
-                editing = null;
-                document.getElementById('editorTitle').textContent = 'CATAT HASIL';
-                document.getElementById('editorSubtitle').textContent = 'Tanggal: ' + key;
-                resetFields();
-                renderEvents();
-                renderCalendar();
-
-                if (window.innerWidth <= 850) {
-                    document.querySelector('.editor-panel').scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start',
-                    });
-                }
-            }
-
-            function resetFields() {
-                document.getElementById('eventForm').reset();
-                document.getElementById('eventResult').value = 'MENANG';
-                document.getElementById('eventMarket').value = '';
-                editing = null;
-                document.getElementById('saveButton').textContent = '+ SIMPAN HASIL';
-            }
-
-            function resetForm() {
-                resetFields();
-            }
-
-            document.getElementById('eventForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                if (!adminState.loggedIn) {
-                    alert('Login admin terlebih dahulu untuk mencatat hasil.');
-                    return;
-                }
-                if (!selected) {
-                    alert('Pilih tanggal terlebih dahulu!');
-                    return;
-                }
-
-                const result = document.getElementById('eventResult').value;
-                const market = document.getElementById('eventMarket').value.trim();
-                const note = document.getElementById('eventDescription').value.trim();
-
-                if (!market) {
-                    alert('Isi nama pasaran terlebih dahulu!');
-                    return;
-                }
-
-                const entry = {
-                    id: editing || Date.now(),
-                    result: result,
-                    market: market,
-                    note: note,
-                };
-
-                if (!data[selected]) data[selected] = [];
-                if (editing) {
-                    data[selected] = data[selected].map((item) => (item.id === editing ? entry : item));
-                } else {
-                    data[selected].push(entry);
-                }
-
-                persist();
-                resetFields();
-                renderEvents();
-                renderCalendar();
-            });
-
-            function renderEvents() {
-                const box = document.getElementById('eventList');
-                const list = data[selected] || [];
-                box.innerHTML = '';
-
-                if (!list.length) {
-                    box.innerHTML = '<p class="empty-message">Belum ada hasil pada tanggal ini.</p>';
-                    return;
-                }
-
-                list.forEach((entry) => {
-                    const item = document.createElement('div');
-                    item.className = 'event-item';
-
-                    const head = document.createElement('div');
-                    head.className = 'event-head';
-
-                    const title = document.createElement('strong');
-                    title.className = 'result-badge ' + resultClass(entry.result);
-                    title.textContent = entry.result + ' · ' + (entry.market || 'TANPA NAMA PASARAN');
-
-                    const meta = document.createElement('div');
-                    meta.className = 'event-meta';
-                    meta.textContent = entry.note || 'Tidak ada catatan tambahan.';
-
-                    head.appendChild(title);
-
-                    const actions = document.createElement('div');
-                    actions.className = 'event-actions';
-                    actions.style.display = adminState.loggedIn ? '' : 'none';
-
-                    const edit = document.createElement('button');
-                    edit.textContent = 'EDIT';
-                    edit.onclick = () => editEvent(entry.id);
-
-                    const del = document.createElement('button');
-                    del.textContent = 'HAPUS';
-                    del.onclick = () => deleteEvent(entry.id);
-
-                    actions.append(edit, del);
-                    item.append(head, meta, actions);
-                    box.appendChild(item);
-                });
-            }
-
-            function editEvent(id) {
-                if (!adminState.loggedIn) return alert('Login admin terlebih dahulu.');
-                const entry = (data[selected] || []).find((item) => item.id === id);
-                if (!entry) return;
-
-                editing = id;
-                document.getElementById('editorTitle').textContent = 'EDIT HASIL';
-                document.getElementById('eventResult').value = entry.result;
-                document.getElementById('eventMarket').value = entry.market || '';
-                document.getElementById('eventDescription').value = entry.note || '';
-                document.getElementById('saveButton').textContent = 'SIMPAN PERUBAHAN';
-                document.getElementById('eventResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-
-            function deleteEvent(id) {
-                if (!adminState.loggedIn) return alert('Login admin terlebih dahulu.');
-                if (!confirm('Yakin ingin menghapus catatan hasil ini?')) return;
-                data[selected] = (data[selected] || []).filter((entry) => entry.id !== id);
-                if (data[selected].length === 0) delete data[selected];
-                persist();
-                resetFields();
-                renderEvents();
-                renderCalendar();
-            }
-
-            function deleteAllEvents() {
-                if (!adminState.loggedIn) return alert('Login admin terlebih dahulu.');
-                if (!selected) {
-                    alert('Pilih tanggal terlebih dahulu!');
-                    return;
-                }
-                const list = data[selected] || [];
-                if (!list.length) {
-                    alert('Belum ada hasil pada tanggal ini!');
-                    return;
-                }
-                if (!confirm('Yakin ingin menghapus SEMUA catatan pada tanggal ini?')) return;
-                delete data[selected];
-                persist();
-                resetFields();
-                renderEvents();
-                renderCalendar();
-                alert('Semua catatan tanggal ini berhasil dihapus!');
-            }
-
-            function updateStats() {
-                const all = Object.values(data).flat();
-                const totalWin = all.filter((entry) => entry.result === 'MENANG').length;
-                const totalLose = all.filter((entry) => entry.result === 'KALAH').length;
-                const prefix = current.getFullYear() + '-' + String(current.getMonth() + 1).padStart(2, '0');
-                const activeDays = Object.entries(data).filter(
-                    ([key, list]) => key.startsWith(prefix) && list.length > 0
-                ).length;
-
-                document.getElementById('totalWin').textContent = totalWin;
-                document.getElementById('totalLose').textContent = totalLose;
-                document.getElementById('activeDays').textContent = activeDays;
-            }
-
-            function changeMonth(n) {
-                current = new Date(current.getFullYear(), current.getMonth() + n, 1);
-                selected = null;
-                document.getElementById('editorTitle').textContent = 'PILIH TANGGAL';
-                document.getElementById('editorSubtitle').textContent = 'Klik tanggal kalender untuk mencatat hasil.';
-                document.getElementById('eventList').innerHTML =
-                    '<p class="empty-message">Belum ada tanggal dipilih.</p>';
-                resetFields();
-                renderCalendar();
-            }
-
-
-            // Admin-only text editing. Authentication and shared storage are handled by the Cloudflare Worker.
-            const adminState = { loggedIn: false, editing: false };
-            const textApi = '/api/texts';
-            const editableTextEls = () => Array.from(document.querySelectorAll('[data-editable]'));
-
-            function applySavedTexts(texts) {
-                if (!texts || typeof texts !== 'object') return;
-                editableTextEls().forEach((el) => {
-                    const key = el.dataset.editable;
-                    if (typeof texts[key] === 'string') el.textContent = texts[key];
-                });
-            }
-
-            async function loadSharedTexts() {
-                try {
-                    const response = await fetch(textApi, { credentials: 'same-origin' });
-                    if (response.ok) applySavedTexts(await response.json());
-                } catch (error) { console.warn('Tidak dapat memuat tulisan online:', error); }
-            }
-
-            function setAdminUI(loggedIn) {
-                adminState.loggedIn = loggedIn;
-                document.getElementById('adminLoginBtn').hidden = loggedIn;
-                document.getElementById('editPageTextBtn').hidden = !loggedIn;
-                document.getElementById('adminLogoutBtn').hidden = !loggedIn;
-                if (!loggedIn) stopTextEditing();
-                // Kunci seluruh kontrol pencatatan sampai admin login.
-                document.querySelectorAll('#eventForm input, #eventForm select, #eventForm textarea, #eventForm button').forEach((el) => {
-                    el.disabled = !loggedIn;
-                });
-                document.getElementById('adminOnlyNotice').hidden = loggedIn;
-                document.querySelectorAll('.event-actions button, .event-list button[onclick="deleteAllEvents()"], .event-list button[onclick]').forEach((el) => {
-                    el.disabled = !loggedIn;
-                    el.style.display = loggedIn ? '' : 'none';
-                });
-                document.querySelectorAll('.event-actions').forEach((el) => {
-                    el.style.display = loggedIn ? '' : 'none';
-                });
-            }
-
-            function startTextEditing() {
-                if (!adminState.loggedIn) return;
-                adminState.editing = true;
-                document.body.classList.add('admin-editing');
-                editableTextEls().forEach((el) => { el.contentEditable = 'true'; el.spellcheck = false; });
-                document.getElementById('editPageTextBtn').hidden = true;
-                document.getElementById('savePageTextBtn').hidden = false;
-            }
-
-            function stopTextEditing() {
-                adminState.editing = false;
-                document.body.classList.remove('admin-editing');
-                editableTextEls().forEach((el) => { el.contentEditable = 'false'; });
-                document.getElementById('savePageTextBtn').hidden = true;
-                document.getElementById('editPageTextBtn').hidden = !adminState.loggedIn;
-            }
-
-            async function saveSharedTexts() {
-                const texts = {};
-                editableTextEls().forEach((el) => { texts[el.dataset.editable] = el.textContent.trim(); });
-                const button = document.getElementById('savePageTextBtn');
-                button.disabled = true;
-                try {
-                    const response = await fetch(textApi, {
-                        method: 'PUT', credentials: 'same-origin',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(texts)
-                    });
-                    if (!response.ok) throw new Error(response.status === 401 ? 'Sesi admin berakhir. Login lagi.' : 'Gagal menyimpan tulisan.');
-                    stopTextEditing();
-                    alert('Tulisan berhasil disimpan dan tampil untuk semua pengunjung!');
-                } catch (error) { alert(error.message || 'Tidak dapat terhubung ke server.'); }
-                finally { button.disabled = false; }
-            }
-
-            document.getElementById('adminLoginBtn').addEventListener('click', () => {
-                document.getElementById('adminLoginModal').hidden = false;
-                document.getElementById('adminPassword').focus();
-            });
-            document.getElementById('closeAdminModal').addEventListener('click', () => {
-                document.getElementById('adminLoginModal').hidden = true;
-            });
-            document.getElementById('adminLoginForm').addEventListener('submit', async (event) => {
-                event.preventDefault();
-                const password = document.getElementById('adminPassword').value;
-                const message = document.getElementById('adminLoginMessage');
-                message.textContent = '';
-                try {
-                    const response = await fetch('/api/login', {
-                        method: 'POST', credentials: 'same-origin',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ password })
-                    });
-                    if (!response.ok) throw new Error('Password salah atau login gagal.');
-                    setAdminUI(true);
-                    document.getElementById('adminLoginModal').hidden = true;
-                    document.getElementById('adminPassword').value = '';
-                } catch (error) { message.textContent = error.message; }
-            });
-            document.getElementById('editPageTextBtn').addEventListener('click', startTextEditing);
-            document.getElementById('savePageTextBtn').addEventListener('click', saveSharedTexts);
-            document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
-                await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
-                setAdminUI(false);
-            });
-            async function checkAdminSession() {
-                try {
-                    const response = await fetch('/api/session', { credentials: 'same-origin' });
-                    const result = response.ok ? await response.json() : { authenticated: false };
-                    setAdminUI(!!result.authenticated);
-                } catch (_) { setAdminUI(false); }
-            }
-            setAdminUI(false);
-            loadSharedTexts();
-            checkAdminSession();
-
-            renderCalendar();
-        </script>
-    </body>
+      function stopTextEditing() {
+        adminState.editing = false;
+        document.body.classList.remove('admin-editing');
+        editableTextEls().forEach((el) => {
+          el.contentEditable = 'false';
+        });
+        document.getElementById('savePageTextBtn').hidden = true;
+        document.getElementById('editPageTextBtn').hidden = !adminState.loggedIn;
+      }
+      async function saveSharedTexts() {
+        const texts = {};
+        editableTextEls().forEach((el) => {
+          texts[el.dataset.editable] = el.textContent.trim();
+        });
+        const button = document.getElementById('savePageTextBtn');
+        button.disabled = true;
+        try {
+          const response = await fetch(textApi, {
+            method: 'PUT',
+            credentials: 'same-origin',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(texts)
+          });
+          if (!response.ok) throw new Error(response.status === 401 ? 'Sesi admin berakhir. Login lagi.' : 'Gagal menyimpan tulisan.');
+          stopTextEditing();
+          alert('Tulisan berhasil disimpan dan tampil untuk semua pengunjung!');
+        } catch (error) {
+          alert(error.message || 'Tidak dapat terhubung ke server.');
+        } finally {
+          button.disabled = false;
+        }
+      }
+      document.getElementById('adminLoginBtn').addEventListener('click', () => {
+        document.getElementById('adminLoginModal').hidden = false;
+        document.getElementById('adminPassword').focus();
+      });
+      document.getElementById('closeAdminModal').addEventListener('click', () => {
+        document.getElementById('adminLoginModal').hidden = true;
+      });
+      document.getElementById('adminLoginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const password = document.getElementById('adminPassword').value;
+        const message = document.getElementById('adminLoginMessage');
+        message.textContent = '';
+        try {
+          const response = await fetch('/api/login', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              password
+            })
+          });
+          if (!response.ok) throw new Error('Password salah atau login gagal.');
+          setAdminUI(true);
+          document.getElementById('adminLoginModal').hidden = true;
+          document.getElementById('adminPassword').value = '';
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      });
+      document.getElementById('editPageTextBtn').addEventListener('click', startTextEditing);
+      document.getElementById('savePageTextBtn').addEventListener('click', saveSharedTexts);
+      document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+        await fetch('/api/logout', {
+          method: 'POST',
+          credentials: 'same-origin'
+        });
+        setAdminUI(false);
+      });
+      async function checkAdminSession() {
+        try {
+          const response = await fetch('/api/session', {
+            credentials: 'same-origin'
+          });
+          const result = response.ok ? await response.json() : {
+            authenticated: false
+          };
+          setAdminUI(!!result.authenticated);
+        } catch (_) {
+          setAdminUI(false);
+        }
+      }
+      setAdminUI(false);
+      loadSharedTexts();
+      checkAdminSession();
+      renderCalendar();
+    </script>
+  </body>
 </html>
