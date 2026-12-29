@@ -40,12 +40,35 @@
                 --white: #fff;
             }
 
-            body {
-                background: #363636 !important;
+            body { 
                 color: var(--white);
                 font-family: 'Rubik', sans-serif !important;
                 padding: 25px;
             }
+
+          body {
+    position: relative;
+    background-image: url('https://dash.takenupload.org/BGPROMOTOR');
+    background-position: center 40% !important;
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.534);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
 
             .container {
                 max-width: 1250px;
