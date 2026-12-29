@@ -49,10 +49,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
-    if (!env.DB || !env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({ error: 'Server belum dikonfigurasi.' }, 503);
+    if (!env.MY_DB || !env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({ error: 'Server belum dikonfigurasi.' }, 503);
 
     if (url.pathname === '/api/texts' && request.method === 'GET') {
-      const row = await env.DB.prepare('SELECT value FROM site_settings WHERE key = ?').bind('texts').first();
+      const row = await env.MY_DB.prepare('SELECT value FROM site_settings WHERE key = ?').bind('texts').first();
       let texts = {};
       if (row?.value) { try { texts = JSON.parse(row.value); } catch {} }
       return json(texts);
@@ -84,7 +84,7 @@ export default {
         if (!/^[a-zA-Z0-9_-]{1,64}$/.test(key) || typeof value !== 'string' || value.length > 500) return json({ error: 'Invalid text' }, 400);
         clean[key] = value;
       }
-      await env.DB.prepare(`INSERT INTO site_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`)
+      await env.MY_DB.prepare(`INSERT INTO site_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`)
         .bind('texts', JSON.stringify(clean)).run();
       return json({ ok: true });
     }
